@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuthStore } from "../store/useAuthStore";
 import { Eye, EyeOff, Loader2, Lock, Mail, MessageSquare, User } from "lucide-react";
 import { Link } from "react-router-dom";
+import AuthImagePattern from "../components/AuthImagePattern";
 
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -26,9 +27,11 @@ const SignUp = () => {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center bg-base-200 pt-16">
+    <div className="min-h-screen grid lg:grid-cols-2 place-items-center bg-base-200 pt-16">
+      {/* Left Side */}
       <div className="flex flex-col justify-center items-center w-full max-w-md p-8 sm:p-12 bg-base-100 rounded-2xl shadow-xl">
         <div className="w-full space-y-8">
+          {/* Logo */}
           <div className="text-center mb-8">
             <div className="flex flex-col items-center gap-2 group">
               <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -127,6 +130,13 @@ const SignUp = () => {
           </div>
         </div>
       </div>
+
+      {/* Auth Image */}
+      <AuthImagePattern
+        title="Join our community"
+        subtitle="Connect with friends, share moments, and stay in touch with your loved ones"
+      />
+
     </div>
   );
 };
